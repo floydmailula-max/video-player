@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Shaka Player – Bunny.net Video</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.8/shaka-player.compiled.min.js"></script>
+  <style>
+    html, body { margin: 0; background-color: black; height: 100%; }
+    #video { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <video id="video" controls autoplay></video>
+  <script>
+    document.addEventListener('DOMContentLoaded', initApp);
+
+    async function initApp() {
+      shaka.polyfill.installAll();
+      if (!shaka.Player.isBrowserSupported()) {
+        console.error('Browser not supported!');
+        return;
+      }
+
+      const video = document.getElementById('video');
+      const player = new shaka.Player(video);
+
+      player.addEventListener('error', event => {
+        console.error('Error code', event.detail.code, event.detail);
+      });
+
+      try {
+        await player.load('https://vz-477263.b-cdn.net/f2f835f6-2da7-49cd-8d14-3b984e1f9c8c/playlist.m3u8');
+        console.log('Video loaded successfully!');
+      } catch (e) {
+        console.error('Error loading video:', e);
+      }
+    }
+  </script>
+</body>
+</html>
